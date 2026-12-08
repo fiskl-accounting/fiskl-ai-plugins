@@ -1,0 +1,12 @@
+{
+  "name": "fiskl-openai",
+  "interface": { "displayName": "Fiskl" },
+  "plugins": [
+    {
+      "name": "fiskl",
+      "source": { "source": "local", "path": "./plugins/fiskl" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

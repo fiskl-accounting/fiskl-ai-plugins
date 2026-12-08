@@ -1,0 +1,7 @@
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fiskl"
+      description: "Fiskl accounting tools for the authorized company"
+      transport: "streamable_http"
+      url: "https://my.fiskl.com/mcp"

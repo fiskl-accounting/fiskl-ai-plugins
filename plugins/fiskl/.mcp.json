@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "fiskl": {
+      "url": "https://my.fiskl.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://my.fiskl.com/oauth2/authorize",
+            "tokenUrl": "https://my.fiskl.com/oauth2/token",
+            "registrationUrl": "https://my.fiskl.com/connect/register",
+            "client": { "mode": "dcr" },
+            "resource": "https://my.fiskl.com/mcp"
+          }
+        }
+      }
+    }
+  }
+}
