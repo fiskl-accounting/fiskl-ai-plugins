@@ -9,6 +9,7 @@
   },
   "homepage": "https://help.fiskl.com/integrations/public-api/connect-ai-assistant",
   "license": "SEE LICENSE IN LICENSE.txt",
+  "repository": "https://github.com/fiskl-accounting/fiskl-ai-plugins",
   "keywords": [
     "fiskl",
     "accounting",
