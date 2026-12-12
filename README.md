@@ -48,22 +48,22 @@ structure and references; OpenAI's upload scans remain authoritative.
 
 ## Publish through GitHub
 
-Choose the final repository name under `fiskl-accounting`, then push this folder's
-contents as the repository root. Do not push the surrounding personal workspace.
-Set the optional `repository` field in the plugin manifest to the final public URL.
+The public repository is
+[fiskl-accounting/fiskl-ai-plugins](https://github.com/fiskl-accounting/fiskl-ai-plugins).
+This folder's contents are the repository root. Do not push surrounding personal
+workspace files or the ignored `.local-review/` execution evidence.
 
-Users can then add the repository as a marketplace; replace `YOUR_REPOSITORY`
-with its actual name:
+Users can add the repository as a marketplace:
 
 ```sh
-codex plugin marketplace add fiskl-accounting/YOUR_REPOSITORY
+codex plugin marketplace add fiskl-accounting/fiskl-ai-plugins --ref main
 ```
 
 They install Fiskl from the marketplace and authorize their own account. A GitHub
 ZIP download alone does not install or authorize the plugin. A direct public
 directory install link is available only after directory publication.
 
-For GitHub Releases, attach the generated `dist/fiskl-0.3.0.zip` and its checksum.
+For GitHub Releases, attach the generated `dist/fiskl-0.3.1.zip` and its checksum.
 The build deliberately places the plugin manifest at the ZIP root, not inside an
 extra repository folder. `dist/` is ignored in Git; rebuild release files as needed.
 
@@ -87,8 +87,11 @@ single untested file. The Anthropic package has not been copied or changed here.
 ## Public directory
 
 Build with `python3 scripts/build.py`, then follow
-[the submission checklist](docs/SUBMISSION.md). The ZIP is a prepared draft;
-review-account tests and a video walkthrough still need to be completed.
+[the submission checklist](docs/SUBMISSION.md). The ZIP is a submission candidate. The reviewer cases were exercised in the
+setup chat; a recorded, hosted walkthrough is still required before submission.
+Use [the test runbook](docs/REVIEW-RUNBOOK.md) and
+[the recording script](docs/RECORDING-SCRIPT.md). Local execution evidence is
+stored separately from the distributable package.
 
 OpenAI references:
 
@@ -108,3 +111,6 @@ Version 0.3.0 adds onboarding, uses `books_check` for deterministic anomaly chec
 clarifies direct-post receipt scanning, handles mirror rows through their primary
 record, and preserves unique operation IDs across retries. It does not include
 local tokens, personal company data, account IDs or registered private app IDs.
+
+Version 0.3.1 updates submission metadata for the taxable-sale review scenario.
+The accounting skills and MCP configuration are unchanged from 0.3.0.

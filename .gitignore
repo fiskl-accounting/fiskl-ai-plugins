@@ -4,3 +4,10 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.local-review/
+.idea
+.idea/*
+*.iml
+/docs/VIDEO-CHECKLIST.html
+/docs/REVIEW-RUNBOOK.md
+/docs/RECORDING-SCRIPT.md

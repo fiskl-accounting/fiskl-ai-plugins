@@ -35,6 +35,8 @@ def validate(check_remote=False):
     require(manifest["name"] == "fiskl", "Unexpected plugin identity")
     require(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), "Expected semver version")
     require(len(manifest.get("keywords", [])) <= 25, "Too many listing keywords")
+    require(0 < len(manifest["interface"]["shortDescription"]) <= 30,
+            "Listing subtitle must contain 1-30 characters")
     require(not manifest.get("apps") and not manifest.get("hooks"),
             "Public package cannot contain app references or lifecycle hooks")
     extension = manifest["extensions"]["com.openai"]

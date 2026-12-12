@@ -9,8 +9,25 @@
             "authorizationUrl": "https://my.fiskl.com/oauth2/authorize",
             "tokenUrl": "https://my.fiskl.com/oauth2/token",
             "registrationUrl": "https://my.fiskl.com/connect/register",
-            "client": { "mode": "dcr" },
-            "resource": "https://my.fiskl.com/mcp"
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://my.fiskl.com/mcp",
+            "defaultScopes": [
+              "company:read",
+              "accounting:read",
+              "reports:read",
+              "contacts:read",
+              "contacts:write",
+              "invoicing:read",
+              "products:read",
+              "taxes:read",
+              "banking:read",
+              "audit:read",
+              "transactions:write",
+              "bills:read",
+              "bills:write"
+            ]
           }
         }
       }
