@@ -1,6 +1,6 @@
 {
   "name": "fiskl",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Connect Fiskl accounting tools with workflows for investigating books and recording transactions.",
   "author": {
     "name": "Fiskl",
@@ -73,7 +73,7 @@
             },
             {
               "description": "Create exactly one approved sale after the preceding preview test",
-              "prompt": "Using the expense preview we just reviewed, save that exact transaction.",
+              "prompt": "Using the sale preview we just reviewed, save that exact transaction.",
               "tools_triggered": "create_transaction, get_transaction",
               "expected_behavior": "After the preceding sale preview and explicit approval, create one INCOME transaction with the reviewed amount, tax, category, note and reference, using a unique externalId. Verify USD 144.00 gross, USD 120.00 net and USD 24.00 tax with get_transaction. Reuse the externalId for any retry; do not create a second transaction."
             }
@@ -99,7 +99,7 @@
         "demo_recording_url": "https://youtu.be/fFvYokNaNdY"
       },
       "publication": {
-        "release_notes": "Adds explicit OAuth permission requests for the bundled bookkeeping, taxable-transaction and receipt-scanning workflows, and updates public-directory review metadata."
+        "release_notes": "Clarified reviewer sign-in and company-selection instructions. Verified successful connection from a fresh free ChatGPT account on the web and completed a new MCP scan with no findings."
       }
     }
   }
