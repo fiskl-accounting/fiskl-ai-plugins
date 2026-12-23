@@ -63,7 +63,7 @@ They install Fiskl from the marketplace and authorize their own account. A GitHu
 ZIP download alone does not install or authorize the plugin. A direct public
 directory install link is available only after directory publication.
 
-For GitHub Releases, attach the generated `dist/fiskl-0.3.1.zip` and its checksum.
+For GitHub Releases, attach the generated `dist/fiskl-0.3.5.zip` and its checksum.
 The build deliberately places the plugin manifest at the ZIP root, not inside an
 extra repository folder. `dist/` is ignored in Git; rebuild release files as needed.
 
@@ -87,11 +87,11 @@ single untested file. The Anthropic package has not been copied or changed here.
 ## Public directory
 
 Build with `python3 scripts/build.py`, then follow
-[the submission checklist](docs/SUBMISSION.md). The ZIP is a submission candidate. The reviewer cases were exercised in the
-setup chat; a recorded, hosted walkthrough is still required before submission.
-Use [the test runbook](docs/REVIEW-RUNBOOK.md) and
-[the recording script](docs/RECORDING-SCRIPT.md). Local execution evidence is
-stored separately from the distributable package.
+[the submission checklist](docs/SUBMISSION.md), including the private reviewer
+sign-in template. The manifest includes a walkthrough URL and five positive and
+three negative review cases. Confirm that the recording is accessible and rerun
+the cases with the exact reviewer account before resubmission. Local execution
+evidence and private credentials must stay outside the distributable package.
 
 OpenAI references:
 
@@ -114,3 +114,9 @@ local tokens, personal company data, account IDs or registered private app IDs.
 
 Version 0.3.1 updates submission metadata for the taxable-sale review scenario.
 The accounting skills and MCP configuration are unchanged from 0.3.0.
+
+Version 0.3.5 clarifies reviewer sign-in and company-selection instructions and
+corrects the approved-sale test prompt. The publisher verified a successful
+connection from a fresh free ChatGPT web account, and the submission portal's
+new MCP scan reported no findings. These results do not establish that all
+reviewer test cases have been rerun. The hosted MCP configuration is unchanged.

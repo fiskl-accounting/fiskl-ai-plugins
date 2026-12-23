@@ -1,72 +1,100 @@
-# Public-directory submission
+# Public-directory resubmission
 
-Prepared package: `plugins/fiskl`, version 0.3.1.
+Prepared package: `plugins/fiskl`, version 0.3.5.
 
-## Prepared locally
+## Changes and evidence
 
-- Production MCP URL and OAuth endpoints, including Dynamic Client Registration.
-- Listing metadata and accessible website, support, privacy and terms URLs.
-- Existing Fiskl icon, three skills and MCP dependency declarations.
-- Five positive and three negative review cases in the plugin manifest.
-- License covering Claude, ChatGPT and Codex, retaining Fiskl's proprietary terms.
-- Build script producing a plugin-root ZIP without repository or personal files.
+- Clarified reviewer sign-in, company selection and connection verification in
+  the packaged README.
+- Corrected the approved-sale prompt to refer to the preceding sale preview.
+- Kept the production MCP URL, OAuth endpoints, DCR mode and scopes unchanged.
+- The publisher reported a successful connection from a fresh free ChatGPT
+  account on the web. The submission portal's subsequent MCP scan reported
+  no findings; the three skills showed checks passed for version 0.3.4.
 
-## Complete before public submission
+Those results are evidence for the connection, not proof that the exact private
+reviewer login or all eight review cases have been retested for 0.3.5. The new
+draft must complete its own required portal checks.
 
-1. The public repository is `fiskl-accounting/fiskl-ai-plugins`; its URL is already
-   in `plugins/fiskl/.codex-plugin/plugin.json`. Commit and push the final reviewed
-   source changes after the run is complete, then rebuild the submission ZIP.
-2. Review the publisher identity, license, branding, listing text and intended
-   country availability. No country list has been invented in this draft.
-3. Set up a dedicated reviewer account with sample data and the necessary plan
-   and permissions. Enter credentials privately in the dashboard, never in Git.
-   It must not require interactive MFA or approval from a real customer.
-4. Follow [the fixture and test runbook](REVIEW-RUNBOOK.md). Select an unambiguous
-   USD test money account and update its name in the sale prompt if necessary.
-   Ensure the explicit test date is open. Use disposable sample records.
-5. Install this package in a clean test connection. Run all five positive and
-   three negative cases against the reviewer account. The fifth positive case
-   creates one taxable sale after approval; use only the review account. Record actual
-   outcomes and correct any failing instructions or server behavior. These cases
-   are not all complete until the local execution evidence records all eight passes.
-   Current private evidence is saved under ignored `.local-review/` and must not
-   be copied into the public repository or plugin ZIP.
-6. Use [the recording script](RECORDING-SCRIPT.md) to capture the walkthrough.
-   Add its accessible URL as
-   `extensions.com.openai.review.demo_recording_url` in the manifest. Rebuild.
-7. Upload the ZIP at <https://platform.openai.com/plugins> using the verified Fiskl
-   publishing identity. Complete automated metadata, skills and tool scans.
-8. Complete the portal's domain challenge on the MCP hostname or an eligible
-   parent domain at the exact URL it provides. Do not overwrite another plugin's
-   challenge token. Connect OAuth and inspect discovered tools in the portal.
-9. Enter private reviewer credentials, resolve required findings, submit for
-   review, and publish the approved version when ready.
+## Build
 
-The public GitHub marketplace installation has been verified. The installed
-plugin connection has been verified, and the user has identified its company as
-a production-hosted test environment suitable for review. All eight reviewer cases were exercised successfully in this chat, including
-one explicitly approved sale and handling of its untrusted note. Evidence is
-local and ignored by Git. The installed runtime was 0.3.0; candidate 0.3.1 only
-updates submission metadata and keeps those runtime skills and MCP settings
-unchanged. A recorded walkthrough and reviewer sign-in accessibility still
-need completing. No directory
-submission has been made by preparing this folder.
+Run `python3 scripts/build.py --check-remote` from the repository root. This
+validates structure, references, review-case counts, marketplace resolution,
+public OAuth discovery, listing URLs and ZIP layout. It produces:
 
-## Checks and limits
+- `dist/fiskl-0.3.5.zip`
+- `dist/fiskl-0.3.5.zip.sha256`
 
-Run `python3 scripts/build.py --check-remote`. It validates package references,
-marketplace resolution, review-case counts, OAuth discovery consistency, listing
-URL availability, and ZIP layout. It also rejects common credential patterns and
-unexpected package file types. That scan is not proof that every possible secret
-has been detected; include only reviewed source files.
+Upload the generated plugin ZIP, not GitHub's whole-repository ZIP. Its
+`.codex-plugin/plugin.json` must be at the archive root.
 
-GitHub marketplace installation was verified in an isolated configuration.
-The reviewer scenarios were exercised through the installed plugin in this chat.
-Local structural validation and these results do not replace OpenAI portal scans
-or guarantee acceptance. Keep the test fixture available for reviewers.
+## Private reviewer instructions
 
-Changes to skills or metadata require a new package ZIP. Hosted MCP changes are
-handled by the directory's tool scanning process. Recheck current requirements:
+In the new draft, open **Metadata & skills → Review information → Review
+details**. Reviewer credentials are entered separately from the ZIP. Fill and
+save the following privately in the portal; do not commit completed credentials,
+company identifiers or account data to Git or place them in the public package.
 
-- <https://developers.openai.com/plugins/deploy/submission>
-- <https://developers.openai.com/plugins/build/plugins>
+```text
+Fiskl login URL: https://my.fiskl.com/
+Demo login: [enter the dedicated reviewer login privately]
+Demo password: [enter privately]
+Demo company to select: [enter its exact name privately]
+
+1. Install Fiskl and select Connect/Sign in when prompted.
+2. On Fiskl's OAuth sign-in page, use the dedicated demo login above.
+3. If company selection is shown, choose the demo company named above.
+4. Approve the requested permissions and return to ChatGPT.
+5. Start a new conversation with Fiskl selected and ask:
+   “Call me_permissions first, then company_info, and tell me the connected
+   company, base currency, accounting basis and fiscal year end.”
+6. Confirm the returned company matches the demo company above. These two
+   tools should succeed without changing accounting records or sending emails.
+7. Run the five positive and three negative cases in the submission. Run the
+   sale-preview case before the approved-sale case in the same conversation.
+   Only the approved-sale case should create the explicitly approved test sale.
+
+MCP endpoint: https://my.fiskl.com/mcp
+Authentication: OAuth with Dynamic Client Registration (DCR).
+
+If connection fails, please report the error, attempt time with time zone,
+and whether it occurred before sign-in, during sign-in, or after consent.
+Do not include passwords, tokens or authorization codes in diagnostics.
+```
+
+Confirm the account uses disposable sample data, has the plan and permissions
+required by the cases, and can sign in without email/SMS codes, magic links,
+interactive MFA approval or private-network access. Confirm the exact private
+login URL and company-selection steps by testing them before saving.
+
+## Before submitting
+
+1. Test a fresh connection in ChatGPT on the web using the exact reviewer Fiskl
+   credentials and instructions, starting signed out of Fiskl. A new ChatGPT
+   account alone does not verify the reviewer Fiskl login.
+2. Run all five positive and three negative cases against that dedicated demo
+   account. Check the test fixture names, open transaction date and expected
+   amounts. Do not repeat an already-created sale as a new transaction.
+3. Confirm the manifest's video URL is accessible and accurately demonstrates
+   the submitted workflows. Keep any private test evidence outside Git and ZIP.
+4. Create a new draft from the 0.3.5 ZIP under the existing Fiskl plugin, ID
+   `asdk_app_6b181df2d1f081918cb75e38d788c795`.
+5. Verify the imported release notes, five positive cases, three negative cases
+   and video URL. Confirm publisher identity and intended country availability.
+6. Enter and save the private reviewer instructions above. Reopen Review
+   details before submitting to confirm they were saved; do not assume they
+   carried over from the rejected version. If the section is unavailable in
+   the new draft, resolve that with support before submitting.
+7. Check the saved MCP URL and authentication settings. Complete connection,
+   domain verification if requested, and required metadata, skills and MCP
+   scans. Resolve blocking findings and verify the current scan result.
+8. Review the policy attestations, then submit the draft for review. Build
+   success and previous scans are not approval of the new version.
+
+Preparing this repository or ZIP does not submit, appeal or publish anything.
+
+## References
+
+- [Submission and private reviewer details](https://developers.openai.com/plugins/deploy/submission)
+- [Connect and test in ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt)
+- [Remote MCP review requirements](https://developers.openai.com/plugins/deploy/app-review)
